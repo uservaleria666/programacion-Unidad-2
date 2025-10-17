@@ -1,0 +1,42 @@
+create database clinica;
+use clinica;
+create table paciente(
+id_paciente int auto_increment primary key,
+nombre varchar(100),
+edad int,
+genero varchar(10),
+diagnostico varchar(150)
+);
+insert into paciente(nombre,edad,genero,diagnostico) values('Gabriel Meza',18, 'Masculino','Ameba');
+insert into paciente(nombre,edad,genero,diagnostico) values('Santiago Rojas',18, 'Masculino','Infeccion Urinaria');
+insert into paciente(nombre,edad,genero,diagnostico) values('Ignacio Leyton',19, 'Masculino','Fiebre');
+insert into paciente(nombre,edad,genero,diagnostico) values('Kristen Cabrera',18, 'Femenino','Resfrio');
+insert into paciente(nombre,edad,genero,diagnostico) values('Valeria Guzman',19, 'Femenino','Tos');
+select * from paciente where genero="masculino";
+update paciente set diagnostico="Anemia" where id_paciente=1;
+select * from paciente;
+delete from paciente where id_paciente=1;
+select * from paciente;
+
+use clinica;
+CREATE TABLE doctores (
+   id_doctor INT AUTO_INCREMENT PRIMARY KEY,
+   nombre VARCHAR(50),
+   ci VARCHAR(10),
+   correo VARCHAR(50),
+   fecha_ingreso DATE
+);
+
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Paolita Suarez', '9784584', 'esosuarez@clinica.com', '2023-05-10');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Edna Karina Torres', '8965412', 'valaktorres@clinica.com', '2022-11-20');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Wendy Guevara', '9658475', 'calaminaguevarra@clinica.com', '2024-02-15');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Kimberly antelo', '2365142', 'daddyblue@clinica.com', '2025-11-20');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Vanesa Labios', '1234567', 'Vanelabios4k@clinica.com', '2024-02-15');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Valeria Guzman', '6524584', 'ggmng@clinica.com', '2023-05-02');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Kristen Cabrera', '2485412', 'krissded@clinica.com', '2022-11-20');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Ignacio Leyton', '36988475', 'nachoiii@clinica.com', '2024-02-15');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Santiago Rojas', '65125142', 'rojaseee@clinica.com', '2025-11-20');
+INSERT INTO doctores (nombre, ci, correo, fecha_ingreso) VALUES ('Juan Meza', '6594567', 'juanmmee@clinica.com', '2024-02-15');
+delete from doctores where id_doctor=3;
+update doctores set fecha_ingreso='2025-10-17' where id_doctor=5;
+SELECT * FROM doctores
